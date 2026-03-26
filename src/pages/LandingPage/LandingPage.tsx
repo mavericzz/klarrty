@@ -56,7 +56,7 @@ function LandingPage() {
         </button>
 
         <p className={styles.descriptor}>
-          30 adaptive questions. 3 levels of depth. 1 confrontational truth.
+          90 adaptive questions. 3 levels of depth. 1 confrontational truth.
         </p>
 
         <p className={styles.socialProof}>
