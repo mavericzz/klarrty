@@ -51,6 +51,25 @@
   margin: 0;
 }
 
+.tagline {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: var(--weight-normal);
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+  margin: 0;
+  max-width: 400px;
+}
+
+.descriptor {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: var(--weight-medium);
+  color: var(--color-text-muted);
+  letter-spacing: 0.5px;
+  margin: 0;
+}
+
 .cta {
   font-family: var(--font-body);
   font-size: 15px;

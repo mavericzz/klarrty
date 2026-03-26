@@ -43,6 +43,10 @@ function LandingPage() {
           <p className={styles.subhead}>See how far you get.</p>
         </div>
 
+        <p className={styles.tagline}>
+          The only AI that tells you who you actually are — not who you think you are.
+        </p>
+
         <button
           className={styles.cta}
           onClick={handleStart}
@@ -50,6 +54,10 @@ function LandingPage() {
         >
           Start
         </button>
+
+        <p className={styles.descriptor}>
+          30 adaptive questions. 3 levels of depth. 1 confrontational truth.
+        </p>
 
         <p className={styles.socialProof}>
           2,847 people discovered something uncomfortable today
