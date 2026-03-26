@@ -1,3 +1,6 @@
+import { useCallback } from 'react'
+import { useSession } from '../../hooks/useSession'
+import { usePayment } from '../../hooks/usePayment'
 import styles from './TierGate.module.css'
 
 interface TierGateProps {
@@ -9,6 +12,7 @@ interface TierContent {
   readonly heading: string
   readonly description: string
   readonly previews: readonly string[]
+  readonly price: string
 }
 
 const TIER_CONTENT: Record<2 | 3, TierContent> = {
@@ -17,17 +21,38 @@ const TIER_CONTENT: Record<2 | 3, TierContent> = {
     description:
       'You have scratched the surface. Tier 2 peels back the layer most people never examine — your relationships, career patterns, and the mask you wear for the world.',
     previews: ['Relationship', 'Career', 'The Mask'],
+    price: '$4.99',
   },
   3: {
     heading: 'Final Descent',
     description:
       'This is the last layer. Tier 3 confronts your shadow, what you are running from, and the truth you have been avoiding. Few make it here.',
     previews: ['Shadow', 'Running From', 'Truth'],
+    price: '$9.99',
   },
 }
 
 function TierGate({ nextTier, onContinue }: TierGateProps) {
   const content = TIER_CONTENT[nextTier]
+  const { sessionId, tier2Paid, tier3Paid } = useSession()
+  const { isRedirecting, createCheckout } = usePayment()
+
+  const isPaid = nextTier === 2 ? tier2Paid : tier3Paid
+
+  const handleClick = useCallback(async () => {
+    if (isPaid) {
+      onContinue()
+      return
+    }
+
+    if (!sessionId) return
+
+    try {
+      await createCheckout(sessionId, nextTier)
+    } catch {
+      // Payment creation failed
+    }
+  }, [isPaid, onContinue, sessionId, nextTier, createCheckout])
 
   return (
     <div className={styles.container}>
@@ -42,12 +67,21 @@ function TierGate({ nextTier, onContinue }: TierGateProps) {
         ))}
       </ul>
 
+      {!isPaid && (
+        <p className={styles.price}>{content.price}</p>
+      )}
+
       <button
         className={styles.ctaButton}
-        onClick={onContinue}
+        onClick={handleClick}
+        disabled={isRedirecting}
         type="button"
       >
-        {content.heading}
+        {isRedirecting
+          ? 'Redirecting...'
+          : isPaid
+            ? 'Continue'
+            : `Unlock for ${content.price}`}
       </button>
     </div>
   )

@@ -6,6 +6,7 @@ import { useReferral } from '../../hooks/useReferral'
 import BlurredReveal from '../../components/BlurredReveal'
 import ProfileSection from '../../components/ProfileSection'
 import TierGate from '../../components/TierGate'
+import TipJar from '../../components/TipJar'
 import type { ProfileNarrative, Tier } from '../../engines/types'
 import styles from './RevealPage.module.css'
 
@@ -163,18 +164,21 @@ function RevealPage() {
             onContinue={handleContinue}
           />
         ) : (
-          <div className={styles.finalCta}>
-            <p className={styles.finalCtaText}>
-              Send this to someone who needs to hear the truth about themselves
-            </p>
-            <button
-              className={styles.shareButton}
-              onClick={handleFinalShare}
-              type="button"
-            >
-              Share Profile
-            </button>
-          </div>
+          <>
+            <div className={styles.finalCta}>
+              <p className={styles.finalCtaText}>
+                Send this to someone who needs to hear the truth about themselves
+              </p>
+              <button
+                className={styles.shareButton}
+                onClick={handleFinalShare}
+                type="button"
+              >
+                Share Profile
+              </button>
+            </div>
+            <TipJar />
+          </>
         )}
       </div>
     </div>

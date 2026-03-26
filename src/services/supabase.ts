@@ -20,6 +20,8 @@ interface SessionRow {
   trait_vector: TraitVector
   answers: Answer[]
   profile_unlocked: boolean
+  tier_2_paid: boolean
+  tier_3_paid: boolean
 }
 
 interface ReferralRow {

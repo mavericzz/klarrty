@@ -16,6 +16,8 @@ interface UseSessionReturn {
   readonly profile: Profile | null
   readonly profileTier: Tier
   readonly profileUnlocked: boolean
+  readonly tier2Paid: boolean
+  readonly tier3Paid: boolean
   readonly isLoading: boolean
   readonly startSession: (referrerId?: string) => Promise<void>
   readonly generateAndSaveProfile: (
@@ -26,6 +28,7 @@ interface UseSessionReturn {
   ) => Promise<Profile>
   readonly unlockProfile: () => Promise<void>
   readonly loadExistingSession: () => Promise<void>
+  readonly checkPaymentStatus: (tier: 2 | 3) => Promise<boolean>
 }
 
 function getStoredSessionId(): string | null {
@@ -57,6 +60,8 @@ export function useSession(): UseSessionReturn {
   const [profile, setProfile] = useState<Profile | null>(null)
   const [profileTier, setProfileTier] = useState<Tier>(1)
   const [profileUnlocked, setProfileUnlocked] = useState(false)
+  const [tier2Paid, setTier2Paid] = useState(false)
+  const [tier3Paid, setTier3Paid] = useState(false)
   const [isLoading, setIsLoading] = useState(true)
 
   const loadExistingSession = useCallback(async () => {
@@ -76,6 +81,8 @@ export function useSession(): UseSessionReturn {
 
       setSessionId(storedId)
       setProfileUnlocked(session.profile_unlocked)
+      setTier2Paid(session.tier_2_paid ?? false)
+      setTier3Paid(session.tier_3_paid ?? false)
 
       const latestProfile = await getLatestProfile(storedId)
       if (latestProfile) {
@@ -132,15 +139,30 @@ export function useSession(): UseSessionReturn {
     setProfileUnlocked(true)
   }, [sessionId])
 
+  const checkPaymentStatus = useCallback(async (tier: 2 | 3): Promise<boolean> => {
+    if (!sessionId) return false
+    const session = await getSession(sessionId)
+    if (!session) return false
+    const paid = tier === 2 ? session.tier_2_paid : session.tier_3_paid
+    if (paid) {
+      if (tier === 2) setTier2Paid(true)
+      if (tier === 3) setTier3Paid(true)
+    }
+    return paid ?? false
+  }, [sessionId])
+
   return {
     sessionId,
     profile,
     profileTier,
     profileUnlocked,
+    tier2Paid,
+    tier3Paid,
     isLoading,
     startSession,
     generateAndSaveProfile,
     unlockProfile,
     loadExistingSession,
+    checkPaymentStatus,
   }
 }

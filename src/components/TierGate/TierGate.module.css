@@ -56,6 +56,15 @@
   text-transform: uppercase;
 }
 
+.price {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: var(--weight-light);
+  color: var(--color-accent);
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
 .ctaButton {
   font-family: var(--font-body);
   font-size: 13px;
