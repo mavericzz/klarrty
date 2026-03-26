@@ -5,22 +5,35 @@
   gap: var(--space-6);
   max-width: var(--max-content);
   margin: 0 auto;
-  padding: var(--space-10) var(--space-6);
+  padding: var(--space-12) var(--space-6);
   text-align: center;
+  position: relative;
+}
+
+/* Divider line above */
+.container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 30%;
+  right: 30%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-border-hover), transparent);
 }
 
 .heading {
   font-family: var(--font-display);
   font-size: var(--text-profile-title);
-  font-weight: var(--weight-bold);
+  font-weight: var(--weight-light);
   color: var(--color-text);
   margin: 0;
+  letter-spacing: -0.02em;
 }
 
 .description {
   font-family: var(--font-body);
   font-size: var(--text-body);
-  color: var(--color-text-secondary);
+  color: var(--color-text-muted);
   line-height: 1.6;
   margin: 0;
   max-width: 420px;
@@ -36,32 +49,39 @@
 }
 
 .previewItem {
-  font-family: var(--font-body);
-  font-size: var(--text-small);
-  color: var(--color-text-muted);
-  letter-spacing: 0.5px;
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  color: var(--color-text-ghost);
+  letter-spacing: 2px;
+  text-transform: uppercase;
 }
 
 .ctaButton {
   font-family: var(--font-body);
-  font-size: var(--text-body);
-  font-weight: var(--weight-medium);
+  font-size: 13px;
+  font-weight: var(--weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: 2px;
   color: var(--color-accent);
   background: transparent;
-  border: 2px solid var(--color-accent);
+  border: 1px solid var(--color-border-accent);
   border-radius: var(--radius-pill);
-  padding: var(--space-3) var(--space-8);
+  padding: 14px var(--space-8);
   cursor: pointer;
   transition:
-    background-color var(--transition-fast),
-    color var(--transition-fast),
-    transform var(--transition-fast);
+    background-color var(--transition-normal),
+    color var(--transition-normal),
+    border-color var(--transition-normal),
+    transform var(--transition-fast),
+    box-shadow var(--transition-normal);
 }
 
 .ctaButton:hover {
   background: var(--color-accent);
-  color: var(--color-surface);
-  transform: translateY(-1px);
+  color: var(--color-bg);
+  border-color: var(--color-accent);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 24px rgba(212, 99, 75, 0.25);
 }
 
 .ctaButton:active {

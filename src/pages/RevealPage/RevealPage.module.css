@@ -5,25 +5,42 @@
   min-height: 100vh;
   background-color: var(--color-bg);
   padding: var(--space-6);
+  position: relative;
+}
+
+/* Ambient glow */
+.page::before {
+  content: '';
+  position: fixed;
+  top: 20%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 600px;
+  height: 400px;
+  background: radial-gradient(ellipse, rgba(212, 99, 75, 0.04) 0%, transparent 70%);
+  pointer-events: none;
 }
 
 .container {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--space-8);
+  gap: var(--space-10);
   max-width: var(--max-content);
   width: 100%;
-  padding: var(--space-10) 0;
+  padding: var(--space-12) 0;
+  position: relative;
+  z-index: 1;
 }
 
 .title {
   font-family: var(--font-display);
   font-size: var(--text-profile-title);
-  font-weight: var(--weight-bold);
+  font-weight: var(--weight-light);
   color: var(--color-text);
   text-align: center;
   margin: 0;
+  letter-spacing: -0.02em;
 }
 
 .sections {
@@ -35,27 +52,31 @@
 
 .processingContainer {
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: var(--space-6);
 }
 
 .processingText {
   font-family: var(--font-display);
   font-size: var(--text-question);
-  font-weight: var(--weight-normal);
-  color: var(--color-text-secondary);
+  font-weight: var(--weight-light);
+  font-style: italic;
+  color: var(--color-text-muted);
   text-align: center;
   margin: 0;
-  animation: pulse 2s ease-in-out infinite;
+  animation: pulseGlow 3s ease-in-out infinite;
 }
 
-@keyframes pulse {
-  0%,
-  100% {
-    opacity: 0.4;
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 0.3;
+    text-shadow: none;
   }
   50% {
     opacity: 1;
+    text-shadow: 0 0 40px var(--color-accent-glow);
   }
 }
 
@@ -63,38 +84,53 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--space-4);
-  padding-top: var(--space-8);
+  gap: var(--space-5);
+  padding-top: var(--space-10);
+  position: relative;
+}
+
+/* Divider */
+.finalCta::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 30%;
+  right: 30%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-border-hover), transparent);
 }
 
 .finalCtaText {
-  font-family: var(--font-body);
-  font-size: var(--text-body);
-  color: var(--color-text-secondary);
+  font-family: var(--font-display);
+  font-size: var(--text-card);
+  font-weight: var(--weight-light);
+  font-style: italic;
+  color: var(--color-text-muted);
   text-align: center;
   margin: 0;
-  max-width: 360px;
+  max-width: 380px;
   line-height: 1.5;
 }
 
 .shareButton {
   font-family: var(--font-body);
-  font-size: var(--text-body);
-  font-weight: var(--weight-medium);
-  color: var(--color-surface);
-  background-color: var(--color-accent);
+  font-size: 13px;
+  font-weight: var(--weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--color-bg);
+  background: linear-gradient(135deg, var(--color-accent), #B85440);
   border: none;
   border-radius: var(--radius-pill);
-  padding: var(--space-3) var(--space-6);
+  padding: 14px 36px;
   cursor: pointer;
-  transition:
-    opacity var(--transition-fast),
-    transform var(--transition-fast);
+  box-shadow: 0 4px 24px rgba(212, 99, 75, 0.25);
+  transition: transform var(--transition-normal), box-shadow var(--transition-normal);
 }
 
 .shareButton:hover {
-  opacity: 0.9;
-  transform: translateY(-1px);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 40px rgba(212, 99, 75, 0.35);
 }
 
 .shareButton:active {

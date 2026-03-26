@@ -54,8 +54,8 @@ export default class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBo
           <button
             onClick={() => window.location.reload()}
             style={{
-              backgroundColor: 'var(--color-accent)',
-              color: 'white',
+              background: 'linear-gradient(135deg, var(--color-accent), #B85440)',
+              color: 'var(--color-bg)',
               padding: '12px 32px',
               borderRadius: '100px',
               border: 'none',

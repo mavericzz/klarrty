@@ -1,10 +1,14 @@
 import { createClient } from '@supabase/supabase-js'
 import type { Profile, TraitVector, Answer, Tier } from '../engines/types'
 
-const supabaseUrl = import.meta.env.VITE_SUPABASE_URL as string
-const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY as string
+const supabaseUrl = import.meta.env.VITE_SUPABASE_URL as string | undefined
+const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined
 
-export const supabase = createClient(supabaseUrl, supabaseAnonKey)
+const SUPABASE_CONFIGURED = Boolean(supabaseUrl && supabaseAnonKey)
+
+const supabase = SUPABASE_CONFIGURED
+  ? createClient(supabaseUrl!, supabaseAnonKey!)
+  : null
 
 interface SessionRow {
   id: string
@@ -36,7 +40,13 @@ function generateReferralCode(): string {
   return code
 }
 
+function generateLocalId(): string {
+  return `local-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`
+}
+
 export async function createSession(referrerId?: string): Promise<string> {
+  if (!supabase) return generateLocalId()
+
   const { data, error } = await supabase
     .from('sessions')
     .insert({ referrer_id: referrerId ?? null })
@@ -48,6 +58,8 @@ export async function createSession(referrerId?: string): Promise<string> {
 }
 
 export async function getSession(id: string): Promise<SessionRow | null> {
+  if (!supabase) return null
+
   const { data, error } = await supabase
     .from('sessions')
     .select('*')
@@ -69,6 +81,8 @@ export async function updateSession(
     profile_unlocked?: boolean
   }
 ): Promise<void> {
+  if (!supabase) return
+
   const { error } = await supabase
     .from('sessions')
     .update(updates)
@@ -79,6 +93,8 @@ export async function updateSession(
 
 export async function createReferralLink(sessionId: string): Promise<string> {
   const code = generateReferralCode()
+  if (!supabase) return code
+
   const { error } = await supabase
     .from('referral_links')
     .insert({ session_id: sessionId, code })
@@ -88,6 +104,8 @@ export async function createReferralLink(sessionId: string): Promise<string> {
 }
 
 export async function getReferralByCode(code: string): Promise<ReferralRow | null> {
+  if (!supabase) return null
+
   const { data, error } = await supabase
     .from('referral_links')
     .select('*')
@@ -99,9 +117,10 @@ export async function getReferralByCode(code: string): Promise<ReferralRow | nul
 }
 
 export async function incrementReferralClicks(code: string): Promise<void> {
+  if (!supabase) return
+
   const { error } = await supabase.rpc('increment_clicks', { link_code: code })
   if (error) {
-    // Fallback: read-then-write
     const link = await getReferralByCode(code)
     if (link) {
       await supabase
@@ -113,6 +132,8 @@ export async function incrementReferralClicks(code: string): Promise<void> {
 }
 
 export async function incrementReferralConversions(code: string): Promise<void> {
+  if (!supabase) return
+
   const { error } = await supabase.rpc('increment_conversions', { link_code: code })
   if (error) {
     const link = await getReferralByCode(code)
@@ -130,6 +151,8 @@ export async function saveProfile(
   tier: Tier,
   profile: Profile
 ): Promise<void> {
+  if (!supabase) return
+
   const { error } = await supabase
     .from('profiles')
     .upsert(
@@ -146,6 +169,8 @@ export async function saveProfile(
 }
 
 export async function getProfile(sessionId: string, tier: Tier): Promise<Profile | null> {
+  if (!supabase) return null
+
   const { data, error } = await supabase
     .from('profiles')
     .select('title, narrative')
@@ -158,6 +183,8 @@ export async function getProfile(sessionId: string, tier: Tier): Promise<Profile
 }
 
 export async function getLatestProfile(sessionId: string): Promise<{ profile: Profile; tier: Tier } | null> {
+  if (!supabase) return null
+
   const { data, error } = await supabase
     .from('profiles')
     .select('title, narrative, tier')

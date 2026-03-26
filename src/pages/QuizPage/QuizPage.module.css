@@ -4,7 +4,8 @@
   justify-content: center;
   min-height: 100vh;
   padding: var(--space-6);
-  transition: background-color 600ms ease;
+  transition: background-color 800ms cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
 }
 
 .bgDefault {
@@ -16,24 +17,51 @@
 }
 
 .bgDepths {
-  background-color: #E8E3DD;
+  background-color: #060609;
 }
 
 .bgAbyss {
   background-color: var(--color-bg-abyss);
 }
 
+/* Phase-specific ambient glow */
+.bgDark::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 600px;
+  height: 400px;
+  background: radial-gradient(ellipse, rgba(212, 99, 75, 0.04) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.bgAbyss::before {
+  content: '';
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 800px;
+  height: 500px;
+  background: radial-gradient(ellipse, rgba(120, 40, 30, 0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+
 .container {
   display: flex;
   flex-direction: column;
-  gap: var(--space-8);
+  gap: var(--space-10);
   max-width: var(--max-content);
   width: 100%;
+  position: relative;
+  z-index: 1;
 }
 
 .cardArea {
   position: relative;
-  min-height: 320px;
+  min-height: 360px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -51,19 +79,21 @@
 .loadingText {
   font-family: var(--font-display);
   font-size: var(--text-question);
-  font-weight: var(--weight-normal);
-  color: var(--color-text-secondary);
+  font-weight: var(--weight-light);
+  font-style: italic;
+  color: var(--color-text-muted);
   text-align: center;
   margin: 0;
-  animation: pulse 2s ease-in-out infinite;
+  animation: pulseGlow 3s ease-in-out infinite;
 }
 
-@keyframes pulse {
-  0%,
-  100% {
-    opacity: 0.4;
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 0.3;
+    text-shadow: none;
   }
   50% {
     opacity: 1;
+    text-shadow: 0 0 40px var(--color-accent-glow);
   }
 }
