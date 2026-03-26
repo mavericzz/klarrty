@@ -1,0 +1,70 @@
+.card {
+  background: var(--color-surface);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  padding: var(--space-8) var(--space-6);
+  max-width: var(--max-content);
+  margin: 0 auto;
+  animation: scaleIn var(--transition-normal) ease forwards;
+}
+
+@keyframes scaleIn {
+  from {
+    transform: scale(0.98);
+    opacity: 0.8;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.questionText {
+  font-family: var(--font-display);
+  font-size: var(--text-question);
+  font-weight: var(--weight-normal);
+  line-height: 1.4;
+  color: var(--color-text);
+  margin: 0 0 var(--space-6);
+}
+
+.highlight {
+  color: var(--color-accent);
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.option {
+  background: transparent;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-option);
+  padding: var(--space-4) var(--space-5);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  font-weight: var(--weight-normal);
+  color: var(--color-text);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color var(--transition-fast),
+    background-color var(--transition-fast);
+  line-height: 1.5;
+}
+
+.option:hover:not(.optionDisabled) {
+  border-color: var(--color-border-hover);
+}
+
+.optionSelected {
+  border-color: var(--color-accent);
+  background-color: rgba(194, 56, 56, 0.05);
+}
+
+.optionDisabled {
+  cursor: default;
+  opacity: 0.6;
+}
